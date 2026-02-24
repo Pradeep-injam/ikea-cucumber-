@@ -1,0 +1,127 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation=" http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.ikea</groupId>
+    <artifactId>ikea-cucumber</artifactId>
+    <version>1.0.0</version>
+    <name>IKEA Cucumber Framework</name>
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <cucumber.version>7.18.1</cucumber.version>
+        <selenium.version>4.21.0</selenium.version>
+        <testng.version>7.10.2</testng.version>
+        <poi.version>5.2.5</poi.version>
+        <webdrivermanager.version>5.8.0</webdrivermanager.version>
+        <java.version>21</java.version>
+        <!--  or 24/25 if you must build on that  -->
+        <lombok.version>1.18.38</lombok.version>
+        <!--  JDK 24 compatible  -->
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!--  Cucumber  -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>jul-to-slf4j</artifactId>
+            <version>2.0.16</version> <!-- Replace with the desired version -->
+        </dependency>
+        <!--  Selenium  -->
+        <dependency>
+
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-java</artifactId>
+                <version>4.38.0</version>
+                <scope>compile</scope>
+
+        </dependency>
+        <!-- Log4j API + Core (required for Log4j to actually log) -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.21.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.21.1</version>
+        </dependency>
+
+        <!-- SLF4J → Log4j2 Binding -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>2.21.1</version>
+        </dependency>
+        <!--  TestNG  -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  Apache POI  -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  Optional: Automatic driver management  -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  Extent Cucumber Adapter  -->
+        <dependency>
+            <groupId>tech.grasshopper</groupId>
+            <artifactId>extentreports-cucumber7-adapter</artifactId>
+            <version>1.14.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!--  Extent core (managed transitively, but you can pin if needed)  -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.1.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <!--     <plugins> -->
+        <!--       &lt;!&ndash; Surefire runs TestNG with Cucumber &ndash;&gt; -->
+        <!--       <plugin> -->
+        <!--         <groupId>org.apache.maven.plugins</groupId> -->
+        <!--          <artifactId>maven-surefire-plugin</artifactId> -->
+        <!--         <version>3.2.5</version> -->
+        <!--         <configuration> -->
+        <!--           <suiteXmlFiles> -->
+        <!--             <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile> -->
+        <!--           </suiteXmlFiles> -->
+        <!--           <systemPropertyVariables> -->
+        <!--             <cucumber.publish.enabled>false</cucumber.publish.enabled> -->
+        <!--           </systemPropertyVariables> -->
+        <!--         </configuration> -->
+        <!--       </plugin> -->
+        <!--     </plugins> -->
+    </build>
+</project>
